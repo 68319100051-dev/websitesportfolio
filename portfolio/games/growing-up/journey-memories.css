@@ -1,0 +1,32 @@
+.event-art{position:absolute;inset:0;background-position:center center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.memory-scene .event-art{opacity:1}
+.memory-scene .stage .actor{opacity:0!important}
+.memory-scene .backdrop{filter:brightness(.6) saturate(.65)}
+.memory-scene .vignette{background:linear-gradient(180deg,#0b0d16a8 0,transparent 28%,transparent 50%,#080a12d9 100%)}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.memory-intro{margin:5px 0 17px!important;font-size:13px}
+.memory-card{min-width:0;text-align:left;color:#fff;background:#ffffff0d;border:1px solid #ffffff30;border-radius:13px;padding:9px;display:grid;gap:4px}
+.memory-card:hover:not(:disabled){border-color:#e8b4c9;background:#ffffff1b}
+.memory-card.locked{opacity:.56;cursor:default}
+.memory-preview{display:grid;place-items:center;width:100%;height:150px;border-radius:9px;background:#11131c center/cover no-repeat;font:600 52px Pridi,serif;color:#a4a9b9}
+.memory-card strong{font-size:14px;padding:3px 4px 0}.memory-card small{font-size:11px;color:#c6bac8;padding:0 4px 3px}
+.memory-detail img{display:block;width:100%;max-height:56dvh;object-fit:contain;background:#10121a;border-radius:10px}
+.memory-detail p{font-size:13px;margin:9px 0!important;color:#cfc4cf}
+.memory-controls{display:flex;justify-content:space-between;gap:12px;margin-top:15px}
+.memory-controls button,.memory-controls a{color:#fff;background:#ffffff1a;border:1px solid #ffffff40;border-radius:9px;padding:10px 14px;text-decoration:none;font:600 13px 'Noto Sans Thai',sans-serif}
+.memory-controls a{background:#e9b7cd;color:#241923;border-color:transparent}
+.memory-controls button:hover,.memory-controls a:hover{filter:brightness(1.12)}
+.start-art{background-image:linear-gradient(90deg,transparent 64%,#11131c),url('assets/covers/journey-cover-art-v2.png')!important;background-position:center center;background-size:cover}
+.dialogue-footer #next-btn::after{content:'›';display:block;font:400 34px/40px Arial,sans-serif;color:#fff;transform:rotate(90deg)}
+@media(max-width:600px){.memory-preview{height:115px}.memory-card strong{font-size:12px}.memory-controls{flex-wrap:wrap}.memory-controls button,.memory-controls a{flex:1;text-align:center}.top-actions #memory-btn{display:inline-flex;align-items:center;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.event-art{transition:none}}
+@media(max-width:600px){
+  .start-panel{display:grid;grid-template-columns:minmax(0,1fr);overflow-y:auto;overflow-x:hidden}
+  .start-content{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:42px 24px 32px;overflow-wrap:anywhere}
+  .start-content>p,.start-content label,.start-content h1{max-width:100%;overflow-wrap:anywhere}
+  .start-content input,.start-content .role-options,.start-content .primary,.start-content .secondary{max-width:100%;min-width:0}
+  .start-art{background-position:center;background-size:cover}
+}
+/* Event art is a full illustration that already contains the characters; standing sprites on top of it
+   doubled them up, so the stage figures step aside while the art is shown. */
+.memory-scene #cast,.memory-scene #closeup,.memory-scene #actor,.memory-scene #ensemble{opacity:0!important;visibility:hidden;transition:opacity .3s}

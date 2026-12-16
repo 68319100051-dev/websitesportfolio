@@ -176,6 +176,19 @@ const projectData = {
     code: 'https://github.com/JetKomon',
     note: '🎮 ตอนนี้เล่นได้เฉพาะโหมดเนื้อเรื่อง (Story Mode) — โหมดอื่นกำลังพัฒนา และจะมีแผนที่เพิ่มเติมในอนาคต'
   },
+  'growing-up': {
+    title: 'การเดินทางสู่การเติบโต',
+    category: 'Visual Novel / Android / Web',
+    status: '<span class="project-status live"><span class="dot"></span> เล่นได้แล้ว · ซีซั่น 1</span>',
+    description: 'บนรถเมล์เที่ยวสุดท้าย ข้อความจากเจ็ททำให้คุณนึกถึงร่มสีฟ้าของมิ้ว เมื่อลืมตาอีกครั้ง คุณกลับมาอยู่ในห้องเรียน ป.4 และเหลือเวลาอีก 90 วันก่อนฝนวันนั้นจะมาถึง',
+    tech: ['JavaScript', 'Web Audio', 'PWA', 'Android'],
+    features: [
+      'เลือกว่าจะใช้เวลากับใครตั้งแต่ ป.4 ถึง ป.6 และพบตอนจบได้ 6 แบบ',
+      'เก็บภาพความทรงจำและเล่นมินิเกม 11 แบบ',
+      'เก็บเกมไว้เล่นออฟไลน์ และย้ายเซฟระหว่างเว็บกับ Android ได้'
+    ],
+    note: 'มีเนื้อหาเกี่ยวกับอุบัติเหตุ การเจ็บป่วย และการสูญเสียคนใกล้ชิด',
+  },
   werewolf: {
     title: 'หมู่บ้านหมาป่า (Pixel Werewolf)',
     category: 'Game / Multiplayer / Social Deduction',
@@ -519,6 +532,9 @@ function openModal(id) {
   modalFeatures.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
 
   let linksHTML = '';
+  if (id === 'growing-up') {
+    linksHTML = '<a class="modal-link-live" href="games/growing-up/index.html">เล่นเกม ↗</a><a class="modal-link-code" href="games/growing-up/download.html">ดาวน์โหลด ↗</a>';
+  }
   if (data.detail) {
     linksHTML += `<a href="${data.detail}" class="modal-link-live">อ่านรายละเอียดโครงการ ↗</a>`;
   }

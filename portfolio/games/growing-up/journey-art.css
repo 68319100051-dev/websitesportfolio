@@ -1,0 +1,6 @@
+/* Campus overview behind the location cards; the veil keeps labels readable. */
+.school-map {
+  background-image: linear-gradient(90deg,rgba(15,17,25,.94),rgba(15,17,25,.80)),url('assets/backgrounds/school-map.webp');
+  background-position: center;
+  background-size: cover;
+}

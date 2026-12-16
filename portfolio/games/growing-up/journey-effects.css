@@ -1,0 +1,4 @@
+.actor{width:min(47vw,590px);right:3%}
+.actor.sheet{width:min(42vw,560px);height:min(35vw,460px);right:6%;bottom:20%;background-size:300% 200%}
+@media(max-width:900px){.actor{width:73vw;right:-4%}.actor.sheet{width:58vw;height:48vw;right:3%;bottom:31%}}
+@media(max-width:540px){.actor{width:100vw;right:-12%}.actor.sheet{width:83vw;height:69vw;right:-1%;bottom:35%}}

@@ -1,0 +1,73 @@
+/* Album, notebook and environment. Layer the illustration above scenery, below controls. */
+#app #daylight{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:background-color 1s}
+#app:not(.memory-scene)[data-hour=morning] #daylight{background:#ffe9b10d}
+#app:not(.memory-scene)[data-hour=sunset] #daylight{background:linear-gradient(115deg,#ffb66322,transparent 66%,#4b2a4922)}
+#app:not(.memory-scene)[data-hour=night] #daylight{background:#18234f45}
+#app:not(.memory-scene)[data-hour=dusk] #daylight{background:#1e274960}
+#app.last-evening:not(.memory-scene) .backdrop{filter:saturate(.49) brightness(.7)}
+#app.last-evening .hud,#app.last-evening .toast,#app.memory-scene .hud{visibility:hidden}
+#app.last-evening #dialogue{--ink:16,22,37;--edge:#aab8d6}
+#app #event-art{background-position:center 32%;background-color:#121729}
+#app.memory-scene .weather{opacity:.12}
+#app #inspect-cg{position:absolute;top:max(85px,12dvh);right:3%;z-index:9;color:white;background:#13192ad9;border:1px solid #ffffff50;border-radius:24px;padding:9px 15px;font:inherit;font-size:14px;cursor:zoom-in}
+#app #inspect-cg[hidden],#app:has(#dialogue.hidden) #inspect-cg{display:none}
+.album-view{position:fixed;background:#090b12;color:white;border:none;box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;cursor:zoom-out}
+.album-view::backdrop{background:#090b12}
+.album-view img{width:100%;height:100%;object-fit:contain}
+.album-view button{position:absolute;right:16px;top:max(env(safe-area-inset-top),16px);border-radius:24px;padding:12px 18px;font:inherit;background:#111726ca;border:1px solid #ffffff55;color:#fff}
+.open-notes,.friend-notes button{background:#ffe3ae;color:#362943;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:600}
+.friend-notes{color:#392f35;background:repeating-linear-gradient(#fff6e4 0 29px,#ebdcc3 29px 30px);border-radius:15px;padding:18px 20px}
+#modal-body .friend-notes p{color:#413440;font-size:15px;line-height:1.65;margin:3px 0}
+#modal-body .friend-notes>p{font-weight:700;font-size:20px}
+.friend-notes section{display:flex;gap:14px;align-items:flex-start;padding:17px 0;border-bottom:1px dashed #8d7355}
+.friend-notes section strong{color:#824c45}
+.friend-notes img{width:52px;height:52px;border-radius:50%;background:#e6d6c7;object-fit:cover;object-position:center top;flex:none}
+.friend-notes img.fers{object-position:center bottom}
+.friend-notes button{margin-top:15px}
+#app .slot-row>span{min-width:0;flex:1}
+.slot-thumb{float:left;margin-right:12px;width:100px;height:66px;border-radius:8px;background:center/cover}
+.slot-line{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:#e7d9ed}
+#app .start-content .primary{border-radius:15px;background:linear-gradient(105deg,#ffdab3,#f6adc0);color:#311f38}
+#app .start-content .role.selected{border-color:#ffcdac;background:#fcb79e19}
+#app .memory-card small{line-height:1.45}
+@media(max-aspect-ratio:1/1){
+ #app.memory-scene #event-art{background-size:cover;background-position:50% 34%}
+ #app.memory-scene .vignette{background:linear-gradient(180deg,#0b0f1f 0%,transparent 19%,transparent 52%,#0e1224 82%)}
+ #app.memory-scene .scene-caption{display:none}
+ #app.memory-scene #inspect-cg{top:auto;bottom:43%;right:14px;font-size:13px;padding:7px 12px}
+ #app.memory-scene.cine #inspect-cg{bottom:44%}
+}
+@media(max-width:550px){
+ #app .slot-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #app .slot-row>span{grid-column:1/-1}
+ .slot-thumb{width:74px;height:55px}
+ .friend-notes{padding:12px}
+ .friend-notes section{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app:not(.reduced-motion) #daylight.leaves i{position:absolute;top:-6%;width:7px;height:14px;border-radius:90% 12%;background:#c8aa4e99;animation:drift 12s ease-in infinite}
+ @keyframes drift{0%{transform:translate(0,0) rotate(0)}38%{transform:translate(6vw,42vh) rotate(170deg)}100%{transform:translate(-4vw,112vh) rotate(430deg)}}
+ #app:not(.reduced-motion) .cast-actor.visible:not(.leaving,[class*=" m-"]){animation-name:inhale;animation-duration:4.9s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+ #app:not(.reduced-motion) .cast-actor.visible.dim:not([class*=" m-"]){animation-duration:6.1s;animation-delay:-2s}
+ @keyframes inhale{0%,100%{translate:0 0}45%{translate:0 -.35vh}}
+ #app:not(.reduced-motion) .cast-actor[data-face=last] img{animation:lower-head 2.3s ease-out both}
+ @keyframes lower-head{from{translate:0 -1%}to{translate:0 .6%}}
+ #app:not(.reduced-motion) .cast-actor[data-who=mew][data-face=smile]{--eyes:url("assets/faces/mew-blink.webp");--clip:polygon(44% 10%,64% 13%,61% 18%,42% 15%);--timing:4.65s}
+ #app:not(.reduced-motion) .cast-actor[data-who=jet][data-face=smile]{--eyes:url("assets/faces/jet-blink.webp");--clip:polygon(38% 15%,57% 13%,58% 18%,39% 20%);--timing:5.45s}
+ #app:not(.reduced-motion) .cast-actor:is([data-who=mew],[data-who=jet])[data-face=smile]::after{content:'';position:absolute;inset:0;background:var(--eyes) center/100% 100% no-repeat;clip-path:var(--clip);animation:blink var(--timing) steps(1) infinite}
+ @keyframes blink{0%,67%,100%{opacity:0}64%{opacity:1}}
+}
+@media(max-aspect-ratio:1/1){
+ #app.memory-scene #inspect-cg{top:max(60px,env(safe-area-inset-top));right:12px;bottom:auto}
+ #app.memory-scene.cine #inspect-cg{top:14%;bottom:auto;left:12px;right:auto}
+}
+#app .friend-notes img{object-fit:cover;background:#e9d6bf;box-shadow:0 2px 6px #765b4830}
+#app .friend-notes section{overflow:hidden}
+#app .memory-grid{gap:12px}
+#app .memory-card:not(.locked){background:linear-gradient(135deg,#353444,#2a2839);border-color:#f1d1a66e}
+#app .memory-card:not(.locked) strong{color:#ffe2bb}
+#app .memory-card:hover:not(.locked){border-color:#ffd59e}
+#app .memory-card .memory-preview{background-size:cover;background-position:center}
+#app .memory-card.locked{opacity:.7}
+#app #inspect-cg{font-family:inherit}
+@media(max-width:360px){#app .read-tools{gap:2px}#app .read-tools button{padding-inline:5px}}

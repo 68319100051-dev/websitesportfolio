@@ -1,0 +1,149 @@
+/* Last bus */
+#app #start-panel{display:flex;align-items:safe center;justify-content:flex-end;padding:0;isolation:isolate;overflow:auto;background:#071521}
+#app #start-panel.hidden{display:none!important}
+#app #start-panel .start-art{position:fixed;inset:0;z-index:-2;width:100%;height:100%;opacity:1;filter:none;animation:none;background:linear-gradient(90deg,transparent 36%,#04122159 56%,#05101ee8 100%),url(assets/backgrounds/night-seat.webp) 38% center/cover no-repeat!important}
+#start-panel[data-loss=one] .start-art{filter:saturate(.55)!important}
+#app #start-panel[data-loss=two] .start-art{background-image:linear-gradient(90deg,#03142944,#031221cf),url(assets/backgrounds/night-bus.webp)!important;background-position:center}
+#app #start-panel .start-content{position:relative;display:flex;flex-flow:column;justify-content:center;align-items:stretch;width:clamp(370px,39vw,650px);max-width:100%;margin:0 5vw 0 0;padding:36px 3vw;background:none;min-height:0;text-align:left;text-shadow:0 3px 20px #061323;gap:clamp(36px,8vh,88px)}
+#start-panel .night-title .route-label{font-size:13px;letter-spacing:.09em;color:#ffda9b;display:flex;align-items:center;gap:14px;margin:0}
+.route-label i{width:45px;height:1px;background:currentColor}
+#app #start-panel h1{font:500 clamp(48px,5.7vw,92px)/1.15 Pridi,serif;color:#fff7e6;letter-spacing:0;margin:20px 0}
+#start-panel h1 span{color:#ffc879}
+#night-line{font-size:clamp(15px,1.25vw,21px);color:#e3ebf6;line-height:1.6;margin:0;text-wrap:balance}
+#start-panel .night-controls{width:min(100%,370px)}
+#start-panel .night-controls .primary{display:block;background:#ffcf87;color:#1d2631;border:1px solid #ffdcaa;border-radius:10px;padding:14px 19px;font-size:17px;margin:0 0 10px;box-shadow:0 6px 24px #01071333}
+#start-panel .night-controls .primary:hover{background:#ffe2b1}
+#start-panel #continue-btn:not(.hidden)+#new-trip,#start-panel .role,#start-panel input{background:#091526bb;color:white;border:1px solid #b9daea70}
+#start-panel .role.selected,#start-panel input:focus{border-color:#ffcf87;background:#403831d9;color:#ffdcaa}
+#start-panel .role-options{grid-template-columns:1fr 1fr}
+#start-panel .role{text-align:center;padding:11px 0}
+#start-panel label{margin:8px 0;color:#ffe3b9;font-size:15px}
+#start-panel #return-title{background:none;border:none;color:white;padding:9px 0}
+#app #start-panel.choosing :is(#continue-btn,#new-trip),#ticket[hidden]{display:none!important}
+#app #start-panel.choosing .start-content{gap:20px}
+#start-panel .night-controls .start-note{font-size:12px!important;text-align:center;color:#c7d6df;margin:13px 0 0;line-height:1.6}
+#app[data-stage^="night-"] .weather{opacity:.18}
+#app[data-stage^="night-"] .dialogue{background:linear-gradient(130deg,#071628ee,#0d1c2ad9);border-color:#d8edff42}
+#app[data-stage^="night-"] .phone{background:#ecf5fbf5;color:#122134;box-shadow:0 9px 40px #06142977}
+#app[data-stage^="night-"] .phone-top b:before{content:''}
+#app[data-stage^="night-"].blackout{background:#01040a}
+#app[data-stage^="night-"].blackout :is(.weather,#daylight){display:none}
+#app.memory-scene #event-art{background-size:cover!important;background-position:var(--focus,50%) 32%;inset:0;width:100%;height:100%}
+#app.memory-scene #event-art[data-frame=portrait]{background-position:center 15%}
+
+@media(max-width:950px),(orientation:portrait),(max-height:550px){
+ #app.cine::before{box-shadow:none!important}
+ #app.memory-scene #event-art{animation:none;transform:none}
+}
+@media(max-aspect-ratio:4/5){
+ #app .backdrop[data-bg="night-seat"]{background-image:url(assets/backgrounds/night-seat-tall.webp)!important;background-position:50% 50%}
+ #app .backdrop[data-bg="night-glass"]{background-position:58% 50%}
+ #app #start-panel{align-items:flex-start;justify-content:center}
+ #app #start-panel .start-art{background-image:linear-gradient(#03101de0,#03102044 32%,transparent 48%,#06121e33 60%,#020b18f7),url(assets/backgrounds/night-seat-tall.webp)!important;background-position:center}
+ #app #start-panel .start-content{margin:0;min-height:100dvh;width:100%;align-items:center;justify-content:space-between;padding:max(6dvh,env(safe-area-inset-top)) 7vw max(5dvh,env(safe-area-inset-bottom));gap:30px;text-align:center}
+ #app #start-panel h1{font-size:clamp(42px,min(13vw,7.1dvh),76px);margin:15px 0 12px}
+ #start-panel .route-label{justify-content:center}
+ #start-panel .night-controls{text-align:left}
+ #app #start-panel.choosing .start-art{filter:brightness(.55)}
+ #app #start-panel.choosing #night-line{display:none}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #app #start-panel .start-content{width:100%;margin:0;min-height:100dvh;padding:22px 6vw;flex-direction:row;align-items:center;justify-content:space-between;background:#04132755}
+ #app #start-panel h1{font-size:clamp(32px,6vw,50px)}
+ #app #start-panel .night-controls{width:43%}
+ #start-panel .role-options{margin:7px 0}
+ #start-panel .night-controls .start-note{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app:not(.reduced-motion) .night-title{animation:arrive 1.35s ease-out}
+ #app:not(.reduced-motion) .start-art:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,#ffbf711c 48%,transparent 55%);animation:passingLamp 11s ease-in-out infinite}
+ #app:not(.reduced-motion)[data-scene=rainHandle] .backdrop{animation:handle 9s ease-out both}
+ @keyframes arrive{from{transform:translateY(14px);opacity:.25}}
+ @keyframes passingLamp{0%,65%{transform:translateX(-80%)}100%{transform:translateX(80%)}}
+ @keyframes handle{from{transform:scale(1.03)}to{transform:scale(1.18)}}
+}
+#app[data-stage^=night-] .time-tint{display:none}
+#app[data-stage^=night-] .backdrop{filter:none!important}
+#app[data-stage^=night-] .backdrop::after{display:none}
+#app.cine #backdrop-next.show{animation:bgIn .72s ease-in-out forwards}
+@media(max-width:950px),(orientation:portrait),(max-height:550px){
+ #app.memory-scene .vignette{background:linear-gradient(#0611237d,transparent 20%,transparent 58%,#06112370)}
+ #app.cine #dialogue{bottom:max(12px,env(safe-area-inset-bottom))}
+ #app.memory-scene.cine #inspect-cg{top:max(12px,env(safe-area-inset-top))}
+ #app.cine .cine-clock{top:max(12px,env(safe-area-inset-top))}
+}
+
+/* Reading controls, short screens, and timed decisions */
+#app #load-trip{display:block;width:100%;background:#081729bd;color:#ffe5bf;border:1px solid #ffdda24d;border-radius:10px;padding:10px;font-size:15px}
+#app #load-trip[hidden],#app .choosing #load-trip{display:none}
+#replace-note{font-size:13px;text-wrap:pretty;color:#ffe2b6;text-align:left}
+#app .quick-links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}
+#app .quick-links button{padding:10px;background:#353344;color:#ffdfb7;border:1px solid #ddcaff33;border-radius:10px}
+#app .modal-item p{white-space:pre-line}
+#app .slot-row>span{min-width:0;overflow-wrap:anywhere}
+#app .slot-row button{white-space:nowrap}
+#app .modal-card,#app #line-text,#app #choices{overscroll-behavior:contain}
+#app #line-text{min-height:0;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin;max-height:45dvh}
+#app #dialogue{max-height:calc(100dvh - 76px - env(safe-area-inset-top))}
+#app .dialogue-footer{flex-shrink:0}
+#app .choice-button strong,#app .choice-prompt{overflow-wrap:anywhere}
+#app #choice-list .choice-button small:empty{display:none}
+#app .choice-timer i{display:block;height:100%}
+#app #choices{scrollbar-width:thin}
+#app[data-scene=stormchoice] #choices,#app[data-scene=rainDraft] #choices{
+  max-height:calc(100dvh - 66px - env(safe-area-inset-bottom));top:auto;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);left:50%;padding:8px 0}
+#app[data-scene=stormchoice] #choices .choice-head{margin:0 0 6px}
+#app[data-scene=stormchoice] .choice-timer{margin:6px auto}
+#app[data-scene=stormchoice] #choices .choice-prompt{margin:5px 0;padding:6px 10px;line-height:1.55}
+#app[data-scene=stormchoice] #choice-list button{margin:5px 0;padding:9px 10px;animation:none;opacity:1}
+#app[data-scene=stormchoice] #choice-list small{margin-top:3px}
+@media(max-width:540px){
+ #app .slot-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #app .slot-row>span,#app .slot-row button:only-of-type{grid-column:1/-1}
+ #app .slot-row button{min-height:40px}
+ #app #dialogue{bottom:max(10px,env(safe-area-inset-bottom))}
+ #app .read-tools button{min-height:33px}
+ #app #line-text{max-height:39dvh}
+ #app .modal{padding:10px}
+ #app .modal-card{padding:16px;max-height:92dvh}
+ #app .volume-row{gap:6px;font-size:13px}
+ #app .volume-row input{width:30vw;min-width:60px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #app #dialogue{bottom:max(6px,env(safe-area-inset-bottom));padding:10px 17px;min-height:0}
+ #app #line-text{margin:5px 0;font-size:16px;line-height:1.55;max-height:35dvh}
+ #app #choices:not(.hidden){max-height:calc(100dvh - 86px)}
+ #app.has-write #choices:not(.hidden){max-height:calc(100dvh - 166px)}
+ #app[data-scene=stormchoice] #choice-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #app[data-scene=stormchoice] #choice-list button{padding:10px 6px}
+ #app[data-scene=stormchoice] #choice-list strong{font-size:14px}
+ #app[data-scene=rainDraft] #choice-list button{margin:4px 0;padding:9px}
+ #app[data-stage^=night-] .phone{top:6%;padding:9px 14px}
+ #app .topbar{padding:6px 12px}
+ #app #inspect-cg{top:53px;right:14px}
+ #app .hud{display:none}
+}
+@media(max-height:640px){#app #start-panel.choosing .start-content{padding-block:15px}#app #start-panel.choosing .start-note{display:none}}
+@media(max-width:360px){#app #dialogue .read-tools button{font-size:10px;padding-inline:4px}}
+
+#app #day-card{padding:6vw;font-size:clamp(25px,min(6.8vw,8dvh),68px);text-align:center;line-height:1.5;text-wrap:balance;letter-spacing:.02em;overflow-wrap:anywhere}
+#app .memory-controls{flex-wrap:wrap;gap:7px}
+#app .memory-controls :is(button,a){padding:10px 7px;text-align:center;white-space:nowrap}
+#app .memory-card small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#app[data-scene=stormchoice] #event-art{background-position:56% 36%;filter:brightness(.77)}
+#app[data-scene=stormchoice] .choice-head span{text-shadow:0 2px 4px #000,0 0 16px #000}
+#app[data-scene=stormchoice] #inspect-cg{display:none}
+#app.cine .topbar{visibility:hidden}
+#app #stage{pointer-events:auto}
+#app #stage .scene-caption{pointer-events:none}
+#app #event-art{pointer-events:none}
+
+#pause-scene{position:absolute;z-index:16;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));border:1px solid #fff4;color:#fff;background:#09101ca8;border-radius:50%;width:40px;height:40px;font:600 16px sans-serif}
+#app.cine.memory-scene #inspect-cg{left:max(60px,calc(env(safe-area-inset-left) + 48px));right:auto;top:max(12px,env(safe-area-inset-top));bottom:auto}
+#app .modal{z-index:70}
+@media(max-width:360px) and (max-height:640px){
+ #app[data-scene=stormchoice] #choice-list button{min-height:54px;padding:6px;margin:3px 0}
+ #app[data-scene=stormchoice] #choice-list strong{font-size:14px;line-height:1.4}
+ #app[data-scene=stormchoice] #choice-list small{font-size:12px;line-height:1.35}
+ #app[data-scene=stormchoice] #choices .choice-prompt{font-size:14px;line-height:1.4}
+}

@@ -1,0 +1,21 @@
+#deviceBtn{font:inherit;font-size:14px;display:block;background:#051324b8;color:#dbeafe;border:1px solid #cbdfed59;min-height:42px;border-radius:10px;width:100%;margin-top:8px}#app .choosing #deviceBtn{display:none}
+#devicePanel{box-sizing:border-box;border:1px solid #86bbde52;border-radius:22px;background:linear-gradient(155deg,#112a40,#081423);color:#ecf6fc;padding:23px;width:min(440px,94vw);max-height:90dvh;font:15px/1.6 system-ui,sans-serif;overscroll-behavior:contain}
+#devicePanel::backdrop{background:#000a}
+#devicePanel h2,#devicePanel h3{margin:0;color:#ffda99}#devicePanel p,.packbox p{font-size:14px;color:#c6d9e6;line-height:1.65;margin:8px 0}
+#devicePanel summary{cursor:pointer;color:#ffd798}
+#devicePanel button,.packbox button{background:#184368;font:inherit;border:1px solid #89b8de50;color:#f4f9ff;cursor:pointer;border-radius:11px;min-height:44px;padding:9px 14px}
+#devicePanel #closeDevice{float:right;background:transparent;border:0;font:26px sans-serif}
+#devicePanel .packbox{border-block:1px solid #afcce62e;margin-block:17px;padding-block:12px}
+.packbox button{width:100%;margin:4px 0}
+#devicePanel #install,.packbox #install{background:#ffd18a;color:#162437;font-weight:bold}
+.packbox progress{width:100%;accent-color:#ffc981}
+.fileControls{display:flex;gap:8px}.fileControls button{flex:1}
+#ticket .warning{font-size:13px;color:#ffdda4;line-height:1.5;margin:8px 0 15px}
+#app #start-panel{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#app .topbar{padding-top:max(12px,env(safe-area-inset-top))}
+#app .modal-card{padding-bottom:max(15px,env(safe-area-inset-bottom))}
+@media(max-height:700px){#app #start-panel .start-content{gap:15px;padding-block:20px}#app #start-panel .start-note{display:none}#app #start-panel.choosing .night-title{display:none}#app #start-panel.choosing .start-content{justify-content:center}#app #start-panel.choosing .night-controls{width:min(94vw,365px)}}
+@media(max-width:420px) and (max-height:740px){#app #start-panel:has(#continue-btn:not(.hidden)) #night-line{display:none}}
+@media(orientation:landscape){#app #dialogue,#app #choices{max-width:calc(98vw - env(safe-area-inset-left) - env(safe-area-inset-right))}}
+#boot{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,#103653,#051523 65%);z-index:9999;display:grid;place-content:center;text-align:center;color:#f9dec0;gap:16px;font:18px system-ui}
+#boot img{width:115px;border-radius:28px;margin:auto}#boot progress{margin:auto;accent-color:#ffca81}
